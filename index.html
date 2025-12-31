@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2026</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #200000, #000);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff0000;
+            transform: rotate(-45deg);
+            pointer-events: none;
+            filter: drop-shadow(0 0 15px #ff0000);
+            z-index: 1;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff0000;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: 10px; top: 0; }
+
+        @keyframes heartFly {
+            0% {
+                bottom: -10%;
+                transform: rotate(-45deg) scale(0.5);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            80% {
+                opacity: 1;
+                transform: rotate(-45deg) scale(3.5);
+            }
+            100% {
+                bottom: 50%;
+                transform: rotate(-45deg) scale(5);
+                opacity: 0;
+            }
+        }
+
+        .new-year-text {
+            position: absolute;
+            color: #FFD700;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #FFD700, 0 0 30px #FF4500, 0 0 50px #ff0000;
+            pointer-events: none;
+            z-index: 10;
+            animation: textImpact 1.5s ease-out forwards;
+        }
+
+        @keyframes textImpact {
+            0% { transform: scale(0); opacity: 0; filter: blur(10px); }
+            30% { transform: scale(1.2); opacity: 1; filter: blur(0px); }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ff0000;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container"></div>
+
+    <script>
+        const container = document.getElementById('container');
+        const phrases = ["CHÚC MỪNG", "NĂM MỚI", "CHÚC NHO LUÔN XINH ĐẸP ẠAAAAAA", "AN KHANG", "THỊNH VƯỢNG", "2026 🧧"];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            
+            const startX = Math.random() * window.innerWidth;
+            heart.style.left = startX + 'px';
+            
+            const duration = 3 + Math.random() * 2;
+            heart.style.animation = `heartFly ${duration}s ease-in forwards`;
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                explode(startX, window.innerHeight * 0.5);
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        function explode(x, y) {
+            const text = document.createElement('div');
+            text.className = 'new-year-text';
+            text.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            text.style.left = (x - 100) + 'px';
+            text.style.top = (y - 50) + 'px';
+            container.appendChild(text);
+
+            for (let i = 0; i < 15; i++) {
+                createParticle(x, y);
+            }
+
+            setTimeout(() => text.remove(), 1500);
+        }
+
+        function createParticle(x, y) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.backgroundColor = Math.random() > 0.5 ? '#ff0000' : '#FFD700';
+            
+            container.appendChild(p);
+
+            const destX = (Math.random() - 0.5) * 300;
+            const destY = (Math.random() - 0.5) * 300;
+
+            p.animate([
+                { transform: 'translate(0, 0)', opacity: 1 },
+                { transform: `translate(${destX}px, ${destY}px)`, opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            }).onfinish = () => p.remove();
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
